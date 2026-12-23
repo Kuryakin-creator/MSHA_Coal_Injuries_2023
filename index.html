@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Открытые данные о производственном травматизме на угольных предприятиях США: 1792 записи MSHA за 2023 год, таблица и скачивание CSV.">
+<title>Производственный травматизм угольной промышленности — MSHA 2023</title>
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://kuryakin-creator.github.io/MSHA_Coal_Injuries_2023/">
+</head>
+<body>
+<main>
+ <header>
+  <p class="eyebrow">Открытые данные о промышленной безопасности</p>
+  <h1>Производственный травматизм угольной промышленности</h1>
+  <p class="subtitle">MSHA, США, 2023 год</p>
+  <p class="scope">Отбор из официальной базы Accident Injuries Data Set: угольные предприятия, календарный 2023 год, степени травмы 01–06. Одна строка — уникальная запись сообщения MSHA Form 7000-1.</p>
+  <div class="actions"><a class="download" href="msha-coal-injuries-2023.csv" download>Скачать таблицу CSV</a><a href="#source">Источник и описание отбора</a></div>
+ </header>
+ <section class="numbers" aria-label="Объём таблицы">
+  <div><strong>1 792</strong><span>записи</span></div><div><strong>57</strong><span>исходных полей</span></div><div><strong>1 786</strong><span>записей с общим стажем</span></div><div><strong>6</strong><span>пропусков общего стажа</span></div>
+ </section>
+ <section class="data" aria-labelledby="table-title">
+  <div class="table-heading"><h2 id="table-title">Таблица данных</h2><p id="status" role="status">Загрузка записей…</p></div>
+  <div class="controls">
+   <label class="search">Поиск по всем полям<input id="query" type="search" placeholder="Номер документа, предприятие, обстоятельства"></label>
+   <label>Степень травмы<select id="degree"><option value="">Все степени</option><option value="01">01 — смертельный исход</option><option value="02">02 — стойкая утрата трудоспособности</option><option value="03">03 — отсутствие на работе</option><option value="04">04 — отсутствие и ограничение деятельности</option><option value="05">05 — ограничение деятельности</option><option value="06">06 — без отсутствия и ограничений</option></select></label>
+   <label class="check"><input type="checkbox" id="all-columns">Показать все 57 полей</label>
+  </div>
+  <div class="table-scroll" tabindex="0" aria-label="Прокручиваемая таблица данных"><table><caption class="sr-only">Записи MSHA за 2023 год по угольным предприятиям</caption><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+  <div class="pager"><label>Строк на странице<select id="page-size"><option>25</option><option selected>50</option><option>100</option></select></label><p id="page-label"></p><div><button id="previous" type="button">Предыдущая</button><button id="next" type="button">Следующая</button></div></div>
+  <p class="error" id="error" hidden>Не удалось загрузить таблицу. Обновите страницу или скачайте CSV по ссылке выше.</p>
+ </section>
+ <section id="source" class="source">
+  <h2>Источник и описание отбора</h2>
+  <p>Источник данных — <a href="https://arlweb.msha.gov/opengovernmentdata/ogimsha.asp" target="_blank" rel="noopener">Mine Safety and Health Administration (MSHA), Department of Labor, США</a>. <a href="https://catalog.data.gov/dataset/msha-accident-injuries-data-set" target="_blank" rel="noopener">Запись базы в государственном каталоге Data.gov</a>.</p>
+  <p>На этой странице опубликован подготовленный срез, а не вся база MSHA. Критерии: <code>CAL_YR = 2023</code>, <code>COAL_METAL_IND = C</code>, <code>DEGREE_INJURY_CD = 01–06</code>. Дубликатов <code>DOCUMENT_NO</code> в срезе нет. Даты происшествий — с 1 января по 31 декабря 2023 года.</p>
+  <p>Стаж (<code>TOT_EXPER</code>, <code>MINE_EXPER</code>, <code>JOB_EXPER</code>) указан в десятичных годах. Пустое значение означает отсутствие данных, а не нулевой стаж. CSV сохраняет все 57 исходных полей отобранных записей. Таблица в браузере использует те же записи; дополнительные поля доступны переключателем.</p>
+  <p>Записи о событиях без травм, отдельной категории профзаболеваний 07, естественных причинах, неработниках и иных случаях не включены. Показатели описывают сообщения о травмах в выбранном срезе. Без численности работников и часов работы их нельзя считать коэффициентами риска.</p>
+  <div class="source-links"><a href="https://arlweb.msha.gov/opengovernmentdata/DataSets/Accidents.zip">Оригинальная выгрузка MSHA (ZIP)</a><a href="https://arlweb.msha.gov/OpenGovernmentData/DataSets/Accidents_Definition_File.txt">Описание исходных полей</a></div>
+ </section>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kuryakin-creator.github.io/MSHA_Coal_Injuries_2023/sitemap.xml
